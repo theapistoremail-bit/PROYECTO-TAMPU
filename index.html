@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tampu Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#000; font-family:'Open Sans',sans-serif; max-width:580px; margin:0 auto; }
+
+/* ─── NAV ─── */
+.site-header {
+  background:#000;
+  padding:10px 0 8px;
+  text-align:center;
+  border-bottom:1px solid #222;
+}
+.logo-wrap {
+  display:flex; flex-direction:column; align-items:center; margin-bottom:8px;
+}
+.logo-feather {
+  width:22px; margin-bottom:3px;
+}
+.logo-name {
+  font-family:'Cinzel',serif; font-size:14px; font-weight:700;
+  color:#fff; letter-spacing:4px;
+}
+.logo-line { width:36px; height:1px; background:#555; margin:2px auto; }
+.logo-project { font-size:8px; color:#888; letter-spacing:3px; font-style:italic; }
+
+.nav-bar {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  padding-top:6px;
+}
+.nav-bar a {
+  color:#bbb; font-size:8px; font-weight:600; letter-spacing:0.5px;
+  text-decoration:none; text-transform:uppercase;
+  padding:3px 7px;
+  border-right:1px solid #444;
+  white-space:nowrap;
+}
+.nav-bar a:last-child { border-right:none; }
+.nav-bar a:hover { color:#fff; }
+
+/* ─── HERO YELLOW SECTION ─── */
+.hero-wrap {
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 180px;
+  background:#f5c500;
+  overflow:hidden;
+}
+
+.hero-left {
+  padding:18px 16px 14px 18px;
+  background:#f5c500;
+}
+.wc-label {
+  font-family:'Open Sans',sans-serif; font-size:12px; font-weight:600;
+  color:#111; margin-bottom:1px;
+}
+.illaq-title {
+  font-family:'Oswald',sans-serif; font-size:46px; font-weight:700;
+  color:#2a7a2a; line-height:1; text-transform:uppercase;
+}
+.meditation-title {
+  font-family:'Open Sans',sans-serif; font-size:13px; font-weight:700;
+  color:#111; text-transform:uppercase; letter-spacing:0.5px; margin-top:3px;
+}
+.approach-label {
+  font-family:'Open Sans',sans-serif; font-size:10px; font-style:italic;
+  color:#444; margin-top:1px;
+}
+.date-line {
+  font-family:'Open Sans',sans-serif; font-size:15px; font-weight:700;
+  color:#111; margin-top:10px;
+}
+.time-line {
+  font-family:'Open Sans',sans-serif; font-size:13px; color:#111; margin-top:1px;
+}
+.online-line {
+  font-family:'Open Sans',sans-serif; font-size:13px; color:#111;
+}
+.bilingual-box {
+  background:#111; margin-top:10px; padding:8px 12px;
+}
+.bilingual-box p {
+  font-size:10px; font-weight:600; color:#f5c500;
+  text-align:center; line-height:1.7;
+}
+
+.hero-right {
+  background:#d4e8f0;
+  position:relative;
+  min-height:220px;
+  overflow:hidden;
+}
+.unete-tag {
+  position:absolute; top:10px; right:10px;
+  background:#f5c500; color:#111;
+  font-size:9px; font-weight:700; letter-spacing:1px;
+  padding:4px 10px; text-transform:uppercase;
+}
+/* SVG illustration - girl watering */
+.girl-svg { width:100%; height:100%; }
+
+/* Arrow carousel button */
+.carousel-arrow {
+  position:absolute;
+  right:178px; top:50%; transform:translateY(-50%);
+  width:22px; height:22px; border-radius:50%;
+  background:rgba(255,255,255,0.7);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:#444; z-index:10; cursor:pointer;
+}
+
+/* ─── INCA TOP/BOTTOM ORNAMENT ─── */
+.inca-ornament {
+  background:#111;
+  padding:5px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-align:center;
+}
+.inca-ornament span {
+  font-size:9px;
+  color:#555;
+  letter-spacing:2px;
+}
+
+/* ─── ABOUT SECTION (dark with bg photo) ─── */
+.about-section {
+  background:#1c1c14;
+  position:relative;
+  padding:28px 32px 24px;
+  text-align:center;
+  overflow:hidden;
+}
+.about-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=20') center/cover no-repeat;
+  opacity:0.15;
+}
+.about-inner { position:relative; z-index:1; }
+
+.about-gear-icon { margin:0 auto 10px; width:36px; }
+
+.about-org-name {
+  font-family:'Open Sans',sans-serif; font-size:13px; font-weight:700;
+  color:#fff; letter-spacing:3px; text-transform:uppercase;
+}
+.about-501 {
+  font-size:10.5px; color:#bbb; letter-spacing:1px; margin-top:2px;
+}
+.about-quote {
+  font-size:11.5px; font-style:italic; color:#eee;
+  margin:12px auto 8px; max-width:380px; line-height:1.5;
+}
+.about-desc {
+  font-size:10.5px; line-height:1.8; color:#bbb;
+  max-width:480px; margin:0 auto;
+  text-align:justify;
+}
+
+/* ─── GALLERY STRIP ─── */
+.gallery-row {
+  display:flex;
+  gap:0;
+  background:#000;
+  padding:8px 6px 6px;
+  align-items:flex-end;
+}
+/* Trapezoid cards like screenshot */
+.gallery-card {
+  flex:1;
+  aspect-ratio:0.75;
+  background:#2a2a1a;
+  overflow:hidden;
+  position:relative;
+  margin:0 2px;
+  clip-path:polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+}
+.gallery-card:first-child { clip-path:polygon(0% 0%, 90% 0%, 82% 100%, 0% 100%); }
+.gallery-card:last-child  { clip-path:polygon(10% 0%, 100% 0%, 100% 100%, 18% 100%); }
+.gallery-card img {
+  width:100%; height:100%; object-fit:cover; opacity:0.75; display:block;
+}
+
+/* ─── SABER MÁS ─── */
+.saber-wrap {
+  background:#1a1a1a;
+  text-align:center;
+  padding:16px;
+}
+.btn-saber {
+  display:inline-block;
+  background:transparent;
+  border:1px solid #666;
+  color:#ccc;
+  font-family:'Open Sans',sans-serif;
+  font-size:10px; font-weight:600; letter-spacing:3px;
+  padding:8px 28px; text-transform:uppercase;
+  text-decoration:none; cursor:pointer;
+  transition:.2s;
+  border-radius:0;
+}
+.btn-saber:hover { background:#333; color:#fff; border-color:#aaa; }
+
+/* ─── BOTTOM ORNAMENT ─── */
+.bottom-inca {
+  background:#111;
+  padding:5px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-align:center;
+}
+.bottom-inca span { font-size:9px; color:#555; letter-spacing:2px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER / NAV -->
+<header class="site-header">
+  <div class="logo-wrap">
+    <svg class="logo-feather" viewBox="0 0 22 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 1C11 1 4 9 4 16C4 23 7 27 11 27C15 27 18 23 18 16C18 9 11 1 11 1Z" fill="white"/>
+      <line x1="11" y1="27" x2="11" y2="30" stroke="white" stroke-width="1.5"/>
+      <line x1="7" y1="14" x2="11" y2="11" stroke="#777" stroke-width="0.7"/>
+      <line x1="9" y1="18" x2="11" y2="16" stroke="#777" stroke-width="0.7"/>
+      <line x1="15" y1="14" x2="11" y2="11" stroke="#777" stroke-width="0.7"/>
+      <line x1="13" y1="18" x2="11" y2="16" stroke="#777" stroke-width="0.7"/>
+    </svg>
+    <div class="logo-name">TAMPU</div>
+    <div class="logo-line"></div>
+    <div class="logo-project">Project</div>
+  </div>
+  <nav class="nav-bar">
+    <a href="#">CONÓCENOS</a>
+    <a href="#">COMUNIDAD</a>
+    <a href="#">EVENTOS Y NOTICIA</a>
+    <a href="#">EDUCACIÓN</a>
+    <a href="#">INDIGENISMO</a>
+    <a href="#">AUTOSOSTENIBILIDAD</a>
+    <a href="contacto.html">CONTÁCTANOS</a>
+  </nav>
+</header>
+
+<!-- HERO YELLOW -->
+<section class="hero-wrap">
+  <div class="hero-left">
+    <div class="wc-label">Word Circle</div>
+    <div class="illaq-title">ILLAQ WASI</div>
+    <div class="meditation-title">IMPORTANCE OF MEDITATION</div>
+    <div class="approach-label">Modern and Ancestral approach</div>
+    <div class="date-line">Tuesday | August 20</div>
+    <div class="time-line">7:00 PM – 9:00 PM</div>
+    <div class="online-line">Online</div>
+    <div class="bilingual-box">
+      <p>Bilingual: English – Spanish<br>You will learn words in Quechua</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Girl watering a plant illustration -->
+    <svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c5dde8"/>
+          <stop offset="60%" stop-color="#b0c8d8"/>
+          <stop offset="100%" stop-color="#d8c8a8"/>
+        </linearGradient>
+      </defs>
+      <rect width="180" height="220" fill="url(#bgGrad)"/>
+      <!-- Sitting figure -->
+      <!-- legs/lap -->
+      <ellipse cx="100" cy="168" rx="42" ry="16" fill="#f5a880"/>
+      <!-- dress/skirt -->
+      <path d="M65 135 Q58 155 58 170 Q75 178 100 178 Q125 178 142 170 Q142 155 135 135Z" fill="#e06868"/>
+      <!-- torso -->
+      <rect x="78" y="102" width="44" height="38" rx="8" fill="#e87070"/>
+      <!-- neck -->
+      <rect x="93" y="97" width="14" height="10" fill="#f5a880"/>
+      <!-- head -->
+      <circle cx="100" cy="85" r="20" fill="#f5a880"/>
+      <!-- hair (dark, pulled back) -->
+      <path d="M82 78 Q80 62 100 65 Q120 62 118 78 Q115 68 100 69 Q85 68 82 78Z" fill="#1a0e05"/>
+      <path d="M82 78 Q76 88 78 102" stroke="#1a0e05" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M118 78 Q122 88 120 98" stroke="#1a0e05" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- hair bun/ponytail top -->
+      <ellipse cx="100" cy="64" rx="8" ry="5" fill="#1a0e05"/>
+      <!-- arm extended left holding watering can -->
+      <path d="M78 120 Q55 112 38 122" stroke="#f5a880" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M78 120 Q70 118 62 118" stroke="#f5a880" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- watering can body -->
+      <rect x="22" y="114" width="26" height="18" rx="3" fill="#5580aa"/>
+      <!-- watering can spout -->
+      <path d="M22 120 Q10 118 6 132" stroke="#5580aa" stroke-width="4" fill="none"/>
+      <!-- watering can handle -->
+      <path d="M46 116 Q54 110 54 122 Q54 128 46 128" stroke="#5580aa" stroke-width="3" fill="none"/>
+      <!-- Water drops falling into bucket -->
+      <circle cx="6" cy="140" r="2.5" fill="#88bde8" opacity="0.9"/>
+      <circle cx="10" cy="148" r="2" fill="#88bde8" opacity="0.8"/>
+      <circle cx="3" cy="146" r="1.5" fill="#88bde8" opacity="0.7"/>
+      <circle cx="8" cy="155" r="1.5" fill="#88bde8" opacity="0.7"/>
+      <!-- Bucket / pot on ground left -->
+      <path d="M0 190 Q-2 168 5 160 L20 160 Q26 168 24 190Z" fill="#7a6040"/>
+      <rect x="-2" y="156" width="28" height="6" rx="2" fill="#8a7050"/>
+      <!-- Stem + leaves from bucket -->
+      <path d="M12 160 Q8 145 12 130" stroke="#3a7a2a" stroke-width="3" fill="none"/>
+      <path d="M12 148 Q0 138 4 128" stroke="#3a7a2a" stroke-width="2" fill="none"/>
+      <ellipse cx="3" cy="126" rx="9" ry="12" fill="#4a9a3a" opacity="0.9" transform="rotate(-15 3 126)"/>
+      <path d="M12 138 Q22 130 20 120" stroke="#3a7a2a" stroke-width="2" fill="none"/>
+      <ellipse cx="21" cy="118" rx="7" ry="10" fill="#5aaa4a" opacity="0.9" transform="rotate(20 21 118)"/>
+      <!-- Flower top -->
+      <circle cx="12" cy="128" r="6" fill="#f5d020" opacity="0.9"/>
+      <circle cx="12" cy="128" r="3" fill="#e07820"/>
+    </svg>
+    <div class="unete-tag">ÚNETE</div>
+  </div>
+  <div class="carousel-arrow">›</div>
+</section>
+
+<!-- TOP INCA ORNAMENT -->
+<div class="inca-ornament">
+  <span>༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅</span>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-bg"></div>
+  <div class="about-inner">
+    <svg class="about-gear-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="5.5" stroke="white" stroke-width="1.8"/>
+      <path d="M18 4v4M18 28v4M4 18h4M28 18h4M7.5 7.5l2.8 2.8M25.7 25.7l2.8 2.8M28.5 7.5l-2.8 2.8M10.3 25.7l-2.8 2.8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="18" cy="18" r="13" stroke="white" stroke-width="1" stroke-dasharray="2.5 2"/>
+    </svg>
+    <div class="about-org-name">TAMPU PROJECT</div>
+    <div class="about-501">501c3 fundación, de Indígenas de Sudamérica</div>
+    <div class="about-quote">"Impulsa el crecimiento y la transformación del continente americano"</div>
+    <div class="about-desc">
+      Es una organización sin fines de lucro de origen indígena andino que desarrolla soluciones de triple impacto: social, económico y ambiental. Nuestra filosofía institucional se fundamenta en los principios de la Cosmovisión Ancestral Andina, promoviendo el bienestar integral y el desarrollo sostenible.&#9633;
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY TRAPEZOID -->
+<div class="gallery-row">
+  <div class="gallery-card">
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" alt=""/>
+  </div>
+  <div class="gallery-card">
+    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=200&q=60" alt=""/>
+  </div>
+  <div class="gallery-card">
+    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&q=60" alt=""/>
+  </div>
+  <div class="gallery-card">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&q=60" alt=""/>
+  </div>
+</div>
+
+<!-- SABER MÁS -->
+<div class="saber-wrap">
+  <a href="el-problema.html" class="btn-saber">SABER MÁS</a>
+</div>
+
+<!-- BOTTOM INCA -->
+<div class="bottom-inca">
+  <span>༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅ ༄ ༅</span>
+</div>
+
+</body>
+</html>
